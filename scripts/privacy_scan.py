@@ -9,6 +9,7 @@
 
 Personal names are stored as salted hashes (the list itself must not leak them). Add your own words,
 one per line, to .privacy-blocklist (gitignored). A line ending in "privacy-ok" is skipped.
+Names the project shows on purpose (site author, app characters) go in .privacy-public (tracked), one per line.
 """
 import hashlib
 import pathlib
@@ -53,6 +54,10 @@ def blocked_hashes():
     extra = ROOT / ".privacy-blocklist"
     if extra.exists():
         hs |= {h(w.strip()) for w in extra.read_text().splitlines() if w.strip() and not w.startswith("#")}
+    # .privacy-public (tracked): names this project shows on purpose (a website's own author, the app's dogs).
+    public = ROOT / ".privacy-public"
+    if public.exists():
+        hs -= {h(w.strip()) for w in public.read_text().splitlines() if w.strip() and not w.startswith("#")}
     return hs
 
 
