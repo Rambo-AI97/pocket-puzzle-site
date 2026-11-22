@@ -74,3 +74,6 @@ h2 { font-size: 30px; margin: 32px 0 16px; }
 .page { max-width: 720px; margin: 24px auto; }
 .page h1 { font-size: 34px; }
 .page h2 { font-size: 22px; margin-top: 24px; }
+
+#today .cta { justify-content: flex-start; margin: 14px 0; }
+#today h2 { margin-top: 24px; }
