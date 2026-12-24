@@ -18,7 +18,7 @@ cp "$app"/assets/fonts/*.ttf "$app"/assets/fonts/README.txt "$out"/fonts/
 bash "$app"/scripts/build-web-public.sh "$out/play"
 rm -f "$out"/play/sw.js "$out"/play/manifest.json   # home-screen bits belong to the private Rambo build
 # Deep links (pocketpuzzle.app/play/warmer) work on any static host: each game route gets the app page.
-for g in minesweeper warmer sudoku solitaire apollo stone-garden support settings plus; do
+for g in minesweeper warmer sudoku solitaire apollo stone-garden crossings support settings plus; do
   mkdir -p "$out/play/$g"; cp "$out/play/index.html" "$out/play/$g/index.html"
 done
 # Cloudflare Pages: any other /play/... address opens the app too.

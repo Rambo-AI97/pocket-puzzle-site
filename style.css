@@ -53,6 +53,8 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 16px 48px; }
 h2 { font-size: 30px; margin: 32px 0 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
 .game { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--card); color: var(--text); text-decoration: none; }
+/* Seven games: the last one fills its row instead of leaving a gap (like Home in the app). */
+.game:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .game:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow); }
 .game b { display: block; font-size: 20px; }
 .gtext span { color: var(--muted); font-size: 15px; line-height: 1.4; }
