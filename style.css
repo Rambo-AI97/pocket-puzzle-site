@@ -3,11 +3,11 @@
 @font-face { font-family: Pixel; src: url(/fonts/PixelifySans_600SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
 
 :root {
-  --paper: #F5F2EC; --surface: #FFFDF8; --card: #E4EFEA; --ink: #3A3530; --text: #1F2A28; --muted: #5B6460;
+  --paper: #F5F2EC; --surface: #FFFDF8; --tray: #ECE8E0; --ink: #3A3530; --text: #1F2A28; --muted: #5B6460;
   --bar: #2B7364; --on-bar: #FFFFFF; --accent: #2F7D6D; --play: #F6D365; --store: #CFE8DF; --shadow: #3A3530;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #14161A; --surface: #1D2025; --card: #1D2025; --ink: #050608; --text: #ECE8E1; --muted: #A9B0AD;
+  :root { --paper: #14161A; --surface: #1D2025; --tray: #262A30; --ink: #050608; --text: #ECE8E1; --muted: #A9B0AD;
     --bar: #2E6E62; --on-bar: #FFFFFF; --accent: #7CCBB7; --play: #E8C04F; --store: #2E4A42; --shadow: #050608; }
 }
 
@@ -51,13 +51,34 @@ h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.1; margin: 16px 0 8px; co
 
 main { max-width: 980px; margin: 0 auto; padding: 8px 16px 48px; }
 h2 { font-size: 30px; margin: 32px 0 16px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-.game { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--card); color: var(--text); text-decoration: none; }
-/* Seven games: the last one fills its row instead of leaving a gap (like Home in the app). */
-.game:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.game:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow); }
-.game b { display: block; font-size: 20px; }
-.gtext span { color: var(--muted); font-size: 15px; line-height: 1.4; }
+/* The box of puzzles, like Home in the app (home-tile.tsx): one box, one same-size compartment per game, A to Z, each in its own colour.
+   Dark top/left edge = the inside of a box. Phones 2 across (the last one fills its row), wide 4 across (a short row is centred). */
+.tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 8px; background: var(--tray);
+  border: 3px solid var(--ink); border-right-width: 2px; border-bottom-width: 2px; border-radius: 3px; }
+.game { flex: 1 1 calc(50% - 4px); min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 14px 10px; text-align: center; background: var(--tint); color: var(--text); text-decoration: none;
+  border: 2px solid var(--ink); border-right-width: 4px; border-bottom-width: 4px; border-radius: 3px; }
+@media (min-width: 768px) { .game { flex: 0 0 calc(25% - 6px); } }
+.game:hover { filter: brightness(1.04); }
+.game:active { border-right-width: 2px; border-bottom-width: 2px; transform: translate(2px, 2px); }
+.game b { display: block; font-size: 19px; line-height: 1.25; margin-bottom: 4px; }
+.gtext span { display: block; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.g-minesweeper { --tint: #E4EFEA; }
+.g-warmer { --tint: #F6E6DA; }
+.g-sudoku { --tint: #E6ECF6; }
+.g-solitaire { --tint: #F3E6E2; }
+.g-apollo { --tint: #F4ECD9; }
+.g-stone-garden { --tint: #EEE8DA; }
+.g-crossings { --tint: #E2EFE6; }
+@media (prefers-color-scheme: dark) {
+  .g-minesweeper { --tint: #1F3330; }
+  .g-warmer { --tint: #36261C; }
+  .g-sudoku { --tint: #1F2836; }
+  .g-solitaire { --tint: #35231F; }
+  .g-apollo { --tint: #33291A; }
+  .g-stone-garden { --tint: #2E2A22; }
+  .g-crossings { --tint: #1F3030; }
+}
 /* Living icon: one frame of the strip at a time (site.js steps --f), still under Reduce motion. */
 .live { flex: none; width: 76px; height: 76px; background: var(--strip) 0 0 / auto 100% no-repeat; border-radius: 6px;
   background-position-x: calc(var(--f, 0) * -76px); }
